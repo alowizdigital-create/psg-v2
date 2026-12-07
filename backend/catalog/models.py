@@ -113,7 +113,8 @@ class Entreprise(ImagesOptimiseesMixin, Ordonnable):
         "style du diaporama d'ouverture", max_length=20, default="photos",
         choices=[("photos", "Photos seules (logo, bouton et slogan)"),
                  ("musique", "Grand titre animé qui « vibre » comme de la musique"),
-                 ("formation", "Présentation formation (photo détourée, points forts, chiffres)")],
+                 ("formation", "Présentation formation (photo détourée, points forts, chiffres)"),
+                 ("video", "Vidéo plein écran, sans texte (lecture automatique, bouton du son)")],
     )
     hero_titre = models.CharField("grand titre du diaporama", max_length=60, blank=True,
                                   help_text="Style « musique » : ex. PS ZIK (vide = nom de l'entreprise).")

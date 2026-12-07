@@ -1,7 +1,7 @@
 """Vidéos d'ouverture : compression automatique pour le web.
 
-Une vidéo envoyée dans l'admin (jusqu'à 50 Mo) est réencodée en 720p, sans le son (elle est
-lue en sourdine en fond), avec démarrage rapide ; une image d'attente est extraite. Une vidéo
+Une vidéo envoyée dans l'admin (jusqu'à 50 Mo) est réencodée en 720p (son conservé en qualité
+web, pour le style « vidéo plein écran »), avec démarrage rapide ; une image d'attente est extraite. Une vidéo
 de 30 Mo descend ainsi autour de 2 Mo, ce qui compte sur une connexion mobile. Sans ffmpeg sur
 la machine, la vidéo est gardée telle quelle.
 """
@@ -34,10 +34,10 @@ def optimiser_video(fichier):
         affiche = os.path.join(dossier, "affiche.jpg")
         try:
             subprocess.run(
-                ["ffmpeg", "-v", "error", "-y", "-i", source, "-an",
+                ["ffmpeg", "-v", "error", "-y", "-i", source,
                  "-vf", "scale=-2:'min(720,ih)':flags=lanczos,fps=30",
                  "-c:v", "libx264", "-preset", "veryfast", "-crf", "27", "-profile:v", "high",
-                 "-pix_fmt", "yuv420p", "-movflags", "+faststart", sortie],
+                 "-pix_fmt", "yuv420p", "-c:a", "aac", "-b:a", "96k", "-movflags", "+faststart", sortie],
                 check=True, timeout=240, capture_output=True)
             subprocess.run(
                 ["ffmpeg", "-v", "error", "-y", "-ss", "1", "-i", sortie, "-frames:v", "1",

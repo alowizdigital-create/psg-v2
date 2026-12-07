@@ -520,6 +520,8 @@ ENTREPRISES = [
     },
     {
         "slug": "afrijeune-plus",
+        "hero_style": "video", "hero_video": "videos/afrijeune-tv-web.mp4",
+        "hero_video_affiche": "videos/afrijeune-tv.jpg",
         "nom": "AFRIJEUNE TV",
         "sur_titre": "Nos entreprises — Média",
         "accroche": "Notre chaîne, dédiée à la jeunesse africaine.",

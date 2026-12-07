@@ -96,7 +96,7 @@ export type EntrepriseDetail = EntrepriseResume & {
   cta_titre: string;
   cta_texte: string;
   logo: string | null;
-  hero_style: "photos" | "musique" | "formation";
+  hero_style: "photos" | "musique" | "formation" | "video";
   hero_image: string | null;
   hero_video: string | null;
   hero_video_affiche: string | null;

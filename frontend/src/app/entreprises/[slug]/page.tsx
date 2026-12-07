@@ -6,6 +6,7 @@ import OfferCard from "@/components/OfferCard";
 import HeroEntreprise from "@/components/HeroEntreprise";
 import HeroFormation from "@/components/HeroFormation";
 import HeroMusique from "@/components/HeroMusique";
+import HeroVideo from "@/components/HeroVideo";
 import PageHero from "@/components/PageHero";
 import Sections, { CtaBanniere } from "@/components/Sections";
 import { api } from "@/lib/api";
@@ -22,7 +23,9 @@ export default async function PageEntreprise({ params }: Props) {
   if (!e) notFound();
   return (
     <>
-      {e.hero_style === "formation" ? (
+      {e.hero_style === "video" && e.hero_video ? (
+        <HeroVideo src={e.hero_video} affiche={e.hero_video_affiche} titre={e.nom} />
+      ) : e.hero_style === "formation" ? (
         <HeroFormation surTitre={e.sur_titre} titre={e.hero_titre || e.nom} sousTitre={e.hero_sous_titre}
                        texte={e.accroche} image={e.hero_image} points={e.hero_points ?? []} chiffres={e.hero_chiffres ?? []}
                        cta={{ href: e.offres[0] ? `/catalogue/${e.offres[0].slug}` : "/contact", label: "S'inscrire" }} />
