@@ -1242,3 +1242,4 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: 0; }
   .hf-carte-ico { width: 34px; height: 34px; }
   .atouts-ligne { grid-template-columns: 1fr; }
 }
+.survol-panneau-btn { margin-top: 10px; }

@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { useState } from "react";
 
@@ -44,6 +45,11 @@ export default function ListeSurvol({ elements }: { elements: Element[] }) {
               : courant.icone && <span className="survol-panneau-ico"><Icon name={courant.icone} size={26} /></span>}
             <h3>{courant.titre}</h3>
             {courant.texte.map((t, j) => <p key={j}>{t}</p>)}
+            {courant.lien && (
+              <Link href={courant.lien} className="btn btn-primary survol-panneau-btn">
+                En savoir plus <ArrowRight size={18} />
+              </Link>
+            )}
           </motion.div>
         </AnimatePresence>
       </div>

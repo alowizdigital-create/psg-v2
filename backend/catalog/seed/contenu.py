@@ -348,7 +348,7 @@ ENTREPRISES = [
         "sections": [
             FORMATION_ATOUTS,
             FORMATION_PRESENTATION,
-            S("parcours", "Nos formations", "Se former aux métiers du groupe PS GROUP SARL",
+            S("survol", "Nos formations", "Se former aux métiers du groupe PS GROUP SARL",
               "Class of Week propose des formations spécialisées, dispensées par des professionnels "
               "expérimentés de chaque entreprise du groupe, pour vous fournir les connaissances et "
               "compétences nécessaires pour réussir dans l'industrie.",

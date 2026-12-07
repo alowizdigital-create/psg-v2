@@ -283,6 +283,7 @@ export function BlocSection({ s, ctx }: { s: Section; ctx: Contexte }) {
           <div className="container">
             <Entete s={s} />
             <ListeSurvol elements={s.elements} />
+            {s.bouton_label && <div style={{ textAlign: "center", marginTop: 44 }}><Bouton s={s} /></div>}
           </div>
         </section>
       );
