@@ -97,7 +97,7 @@ ZIK_MUSIQUE = S("musique", "PS ZIK — Nos sons", "Écoutez nos artistes",
 FORMATION_HERO = {
     "hero_style": "formation", "hero_titre": "Class of Week",
     "hero_sous_titre": "Des formations qui ouvrent des portes",
-    "hero_image": "formation/formateur.webp",
+    "hero_image": "formation/etudiante.webp",
     "hero_points": "Certificat de formation\nCompétences pratiques\nInsertion professionnelle",
     "hero_chiffres": "6 | Domaines de formation\n1 semaine | Formation intensive",
 }
