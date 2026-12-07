@@ -93,8 +93,10 @@ class Command(BaseCommand):
             data = dict(data)
             sections = data.pop("sections")
             banniere = data.pop("banniere")
+            hero_image = data.pop("hero_image", "")
             e = Entreprise(ordre=i, **data)
             affecter_image(e, "banniere", banniere)
+            affecter_image(e, "hero_image", hero_image)
             e.save()
             entreprises[e.slug] = e
             self.creer_sections(sections, page=Section.PAGE_ENTREPRISE, entreprise=e)

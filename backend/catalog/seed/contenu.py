@@ -93,6 +93,36 @@ DIGITAL_TEXTE_GEANT = S("texte_geant", titre="PS DIGITAL")
 # Lecteur des chansons des artistes (les fichiers audio s'ajoutent dans l'admin, 3 au maximum).
 ZIK_MUSIQUE = S("musique", "PS ZIK — Nos sons", "Écoutez nos artistes",
                 "Les derniers titres produits au studio PS ZIK.")
+# Page Formation — Class of Week (modèle « école en ligne »).
+FORMATION_HERO = {
+    "hero_style": "formation", "hero_titre": "Class of Week",
+    "hero_sous_titre": "Des formations qui ouvrent des portes",
+    "hero_image": "formation/formateur.webp",
+    "hero_points": "Certificat de formation\nCompétences pratiques\nInsertion professionnelle",
+    "hero_chiffres": "6 | Domaines de formation\n1 semaine | Formation intensive",
+}
+FORMATION_ATOUTS = S("atouts", elements=[
+    E("6 domaines de formation", icone="graduation-cap"),
+    E("Formateurs professionnels", icone="users"),
+    E("Ateliers pratiques", icone="clapperboard"),
+    E("Certificat de formation", icone="award"),
+    E("Aide à l'insertion", icone="handshake"),
+])
+FORMATION_PRESENTATION = S(
+    "presentation", "Découvrez Class of Week", "Des formations pratiques, encadrées par des professionnels",
+    "Class of Week propose des formations spécialisées, dispensées par des professionnels expérimentés de "
+    "chaque entreprise du groupe, pour vous fournir les connaissances et compétences nécessaires pour "
+    "réussir dans l'industrie.",
+    titre_encadre="Class of Week • PS GROUP • Depuis 2022 •",
+    bouton_label="S'inscrire à une session", bouton_lien="/catalogue/session-class-of-week",
+    elements=[
+        E("Studio", image="pscreative/televise.webp"),
+        E("Atelier", image="pscreative/creative.webp"),
+        E("Formateurs issus des entreprises du groupe"),
+        E("Ateliers pratiques en studio et sur le terrain"),
+        E("Accompagnement vers l'insertion professionnelle"),
+    ],
+)
 DIGITAL_SURVOL = {"sur_titre": "Nos expertises", "titre": "Ce que nous faisons pour vous"}
 
 PAGES = {
@@ -314,11 +344,15 @@ ENTREPRISES = [
         "banniere": "pscreative/creative.webp",
         "cta_titre": "Envie de rejoindre une prochaine session ?",
         "cta_texte": "Contactez-nous pour connaître le programme et les prochaines dates.",
+        **FORMATION_HERO,
         "sections": [
-            S("cartes", "Notre expertise", "Se former aux métiers du groupe PS GROUP SARL",
+            FORMATION_ATOUTS,
+            FORMATION_PRESENTATION,
+            S("parcours", "Nos formations", "Se former aux métiers du groupe PS GROUP SARL",
               "Class of Week propose des formations spécialisées, dispensées par des professionnels "
               "expérimentés de chaque entreprise du groupe, pour vous fournir les connaissances et "
-              "compétences nécessaires pour réussir dans l'industrie.", elements=[
+              "compétences nécessaires pour réussir dans l'industrie.",
+              bouton_label="Voir toutes nos formations", bouton_lien="/catalogue?entreprise=formation", elements=[
                   E("Audiovisuel", icone="clapperboard", image="pscreative/creative.webp", texte=(
                       "Production, prise de vue, montage & post-production, avec les experts de PS Studio "
                       "Créative.")),

@@ -106,3 +106,15 @@ def test_lecteur_musique_lien_spotify_accepte_sans_fichier():
     base = {"elements-TOTAL_FORMS": "1", "elements-INITIAL_FORMS": "0", "elements-0-titre": "Chanson"}
     assert FS({**base, "elements-0-lien": "https://open.spotify.com/track/abc"}, instance=s, prefix="elements").is_valid()
     assert not FS({**base, "elements-0-lien": ""}, instance=s, prefix="elements").is_valid()
+
+
+@pytest.mark.django_db
+def test_seed_page_formation_modele_ecole(settings, tmp_path):
+    from django.core.management import call_command
+    settings.MEDIA_ROOT = tmp_path
+    call_command("seed_contenu", "--sans-offres", verbosity=0)
+    page = APIClient().get("/api/entreprises/formation/").json()
+    assert page["hero_style"] == "formation" and page["hero_image"].endswith(".webp")
+    assert page["hero_chiffres"][0] == {"valeur": "6", "libelle": "Domaines de formation"}
+    assert len(page["hero_points"]) == 3
+    assert [s["type"] for s in page["sections"]] == ["atouts", "presentation", "parcours", "personnes"]

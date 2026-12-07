@@ -138,11 +138,26 @@ class EntrepriseDetailSerializer(EntrepriseResumeSerializer):
     offres = serializers.SerializerMethodField()
     slides = serializers.SerializerMethodField()
     logo = ImageField()
+    hero_image = ImageField()
+    hero_points = serializers.SerializerMethodField()
+    hero_chiffres = serializers.SerializerMethodField()
 
     class Meta(EntrepriseResumeSerializer.Meta):
         fields = EntrepriseResumeSerializer.Meta.fields + [
-            "logo", "hero_style", "hero_titre", "hero_sous_titre", "sur_titre", "cta_titre", "cta_texte", "slides", "sections", "offres",
+            "logo", "hero_style", "hero_titre", "hero_sous_titre", "hero_image", "hero_points", "hero_chiffres", "sur_titre", "cta_titre", "cta_texte", "slides", "sections", "offres",
         ]
+
+    def get_hero_points(self, obj):
+        return [l.strip() for l in (obj.hero_points or "").splitlines() if l.strip()][:4]
+
+    def get_hero_chiffres(self, obj):
+        chiffres = []
+        for ligne in (obj.hero_chiffres or "").splitlines():
+            if not ligne.strip():
+                continue
+            valeur, _, libelle = ligne.partition("|")
+            chiffres.append({"valeur": valeur.strip(), "libelle": libelle.strip()})
+        return chiffres[:2]
 
     def get_slides(self, obj):
         return HeroSlideSerializer([s for s in obj.slides.all() if s.visible], many=True).data

@@ -9,6 +9,7 @@ import Coverflow from "./Coverflow";
 import Defilant from "./Defilant";
 import Icon from "./Icon";
 import ListeSurvol from "./ListeSurvol";
+import Presentation from "./Presentation";
 import LecteurMusique from "./LecteurMusique";
 import Losanges from "./Losanges";
 import TexteGeant from "./TexteGeant";
@@ -317,6 +318,53 @@ export function BlocSection({ s, ctx }: { s: Section; ctx: Contexte }) {
         </section>
       );
     }
+
+    case "atouts":
+      return (
+        <section className="atouts">
+          <div className="container atouts-ligne">
+            {s.elements.map((e, i) => (
+              <Reveal key={e.id} delay={i * 0.08} className="atout">
+                <span className="atout-ico"><Icon name={e.icone || "circle-check"} size={20} /></span>
+                <strong>{e.titre}</strong>
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      );
+
+    case "presentation":
+      return <Presentation s={s} />;
+
+    case "parcours":
+      return (
+        <section className={`section parcours ${s.fond_alterne ? "section-alt" : ""}`}>
+          <div className="container">
+            <Entete s={s} />
+            <div className="parcours-grille">
+              {s.elements.map((e, i) => (
+                <Reveal key={e.id} delay={(i % 4) * 0.08}>
+                  <article className="parcours-carte">
+                    <div className="parcours-image">
+                      {e.image ? <img src={e.image} alt="" loading="lazy" /> : <Icon name={e.icone || "graduation-cap"} size={40} />}
+                      <span className="parcours-badge"><Icon name={e.icone || "graduation-cap"} size={13} />{e.sous_titre || "Formation"}</span>
+                    </div>
+                    <div className="parcours-corps">
+                      <h3>{e.titre}</h3>
+                      <Paragraphes texte={e.texte} />
+                      <div className="parcours-pied">
+                        <span>Formateurs PS GROUP</span>
+                        <Link href={e.lien || s.bouton_lien || "/contact"}>S&apos;inscrire <ArrowRight size={15} /></Link>
+                      </div>
+                    </div>
+                  </article>
+                </Reveal>
+              ))}
+            </div>
+            {s.bouton_label && <div style={{ textAlign: "center", marginTop: 44 }}><Bouton s={s} /></div>}
+          </div>
+        </section>
+      );
 
     case "texte_geant":
       return s.titre ? <TexteGeant texte={s.titre} second={s.sur_titre} /> : null;

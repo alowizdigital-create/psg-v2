@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Reveal } from "@/components/Motion";
 import OfferCard from "@/components/OfferCard";
 import HeroEntreprise from "@/components/HeroEntreprise";
+import HeroFormation from "@/components/HeroFormation";
 import HeroMusique from "@/components/HeroMusique";
 import PageHero from "@/components/PageHero";
 import Sections, { CtaBanniere } from "@/components/Sections";
@@ -21,7 +22,11 @@ export default async function PageEntreprise({ params }: Props) {
   if (!e) notFound();
   return (
     <>
-      {(e.slides?.length ?? 0) > 0 && e.hero_style === "musique" ? (
+      {e.hero_style === "formation" ? (
+        <HeroFormation surTitre={e.sur_titre} titre={e.hero_titre || e.nom} sousTitre={e.hero_sous_titre}
+                       texte={e.accroche} image={e.hero_image} points={e.hero_points ?? []} chiffres={e.hero_chiffres ?? []}
+                       cta={{ href: e.offres[0] ? `/catalogue/${e.offres[0].slug}` : "/contact", label: "S'inscrire" }} />
+      ) : (e.slides?.length ?? 0) > 0 && e.hero_style === "musique" ? (
         <HeroMusique slides={e.slides} titre={e.hero_titre || e.nom} sousTitre={e.hero_sous_titre} />
       ) : (e.slides?.length ?? 0) > 0 ? (
         <HeroEntreprise slides={e.slides} nom={e.nom} logo={e.logo} slogan={e.accroche}

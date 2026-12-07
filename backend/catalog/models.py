@@ -73,7 +73,7 @@ def slug_unique(instance, valeur, champ="slug"):
 
 
 class Entreprise(ImagesOptimiseesMixin, Ordonnable):
-    IMAGES_A_OPTIMISER = {"banniere": 1920, "logo": 600}
+    IMAGES_A_OPTIMISER = {"banniere": 1920, "logo": 600, "hero_image": 1400}
 
     nom = models.CharField("nom", max_length=120)
     slug = models.SlugField(
@@ -93,12 +93,22 @@ class Entreprise(ImagesOptimiseesMixin, Ordonnable):
     hero_style = models.CharField(
         "style du diaporama d'ouverture", max_length=20, default="photos",
         choices=[("photos", "Photos seules (logo, bouton et slogan)"),
-                 ("musique", "Grand titre animé qui « vibre » comme de la musique")],
+                 ("musique", "Grand titre animé qui « vibre » comme de la musique"),
+                 ("formation", "Présentation formation (photo détourée, points forts, chiffres)")],
     )
     hero_titre = models.CharField("grand titre du diaporama", max_length=60, blank=True,
                                   help_text="Style « musique » : ex. PS ZIK (vide = nom de l'entreprise).")
     hero_sous_titre = models.CharField("sous-titre du diaporama", max_length=120, blank=True,
                                        help_text="Style « musique » : ex. Production musicale.")
+    hero_image = models.ImageField(
+        "photo détourée de l'ouverture", upload_to="entreprises/hero/", blank=True,
+        help_text="Style « formation » : portrait sur fond transparent (PNG), affiché à droite.")
+    hero_points = models.TextField(
+        "points forts de l'ouverture", blank=True,
+        help_text="Style « formation » : un point par ligne (3 conseillés), affichés avec une coche.")
+    hero_chiffres = models.TextField(
+        "chiffres de l'ouverture", blank=True,
+        help_text="Style « formation » : un chiffre par ligne, sous la forme « 6 | Domaines de formation » (2 au maximum).")
     logo = models.ImageField("logo (facultatif)", upload_to="entreprises/logos/", blank=True,
                              help_text="Affiché en haut à droite du diaporama d'ouverture (fond transparent conseillé).")
     cta_titre = models.CharField("titre de l'appel à l'action", max_length=160, blank=True)
@@ -162,6 +172,9 @@ class Section(Ordonnable):
         ("losanges", "Grille de logos en losanges (réseaux sociaux, partenaires)"),
         ("texte_geant", "Texte géant qui défile au défilement de la page"),
         ("musique", "Lecteur de chansons (3 au maximum)"),
+        ("atouts", "Bandeau d'atouts (icône + texte court)"),
+        ("presentation", "Présentation avec deux photos, liste cochée et bouton"),
+        ("parcours", "Cartes de formations / parcours (photo, badge, texte)"),
     ]
 
     page = models.CharField("page", max_length=20, choices=PAGES, db_index=True)

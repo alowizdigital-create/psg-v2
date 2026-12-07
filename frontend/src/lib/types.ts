@@ -13,7 +13,8 @@ export type Element = {
 export type SectionType =
   | "entete" | "texte" | "cartes" | "tuiles" | "lignes" | "galerie" | "personnes"
   | "chiffres" | "liste" | "video" | "liens" | "entreprises" | "offres" | "cta"
-  | "ouverture" | "defilant" | "survol" | "panneaux" | "losanges" | "texte_geant" | "musique";
+  | "ouverture" | "defilant" | "survol" | "panneaux" | "losanges" | "texte_geant" | "musique"
+  | "atouts" | "presentation" | "parcours";
 
 export type Section = {
   id: number;
@@ -95,7 +96,10 @@ export type EntrepriseDetail = EntrepriseResume & {
   cta_titre: string;
   cta_texte: string;
   logo: string | null;
-  hero_style: "photos" | "musique";
+  hero_style: "photos" | "musique" | "formation";
+  hero_image: string | null;
+  hero_points: string[];
+  hero_chiffres: { valeur: string; libelle: string }[];
   hero_titre: string;
   hero_sous_titre: string;
   slides: { id: number; image: string | null; legende: string }[];
