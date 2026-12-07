@@ -115,7 +115,7 @@ def test_seed_page_formation_modele_ecole(settings, tmp_path):
     call_command("seed_contenu", "--sans-offres", verbosity=0)
     page = APIClient().get("/api/entreprises/formation/").json()
     assert page["hero_style"] == "formation" and page["hero_image"].endswith(".webp")
-    assert page["hero_chiffres"][0] == {"valeur": "6", "libelle": "Domaines de formation"}
+    assert page["hero_chiffres"][0] == {"valeur": "10", "libelle": "Domaines de formation"}
     assert len(page["hero_points"]) == 3
     assert [s["type"] for s in page["sections"]] == ["atouts", "presentation", "survol", "personnes"]
 

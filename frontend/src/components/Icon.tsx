@@ -1,5 +1,5 @@
 import {
-  Award, BadgeCheck, Box, Building2, Calendar, Camera, ChartColumn, CircleCheck, Clapperboard, Clock, Code,
+  Award, Bot, Globe, Monitor, ShoppingCart, BadgeCheck, Box, Building2, Calendar, Camera, ChartColumn, CircleCheck, Clapperboard, Clock, Code,
   Crown, FileSignature, Film, Ghost, Gift, GraduationCap, Handshake, Hash, Heart, Hotel, Layers, Lightbulb,
   ListChecks, MapPin, Megaphone, Mic, Music, Palette, Plane, SatelliteDish, Server, Shirt, Sparkles,
   SquarePen, Star, Target, Tv, Users, Video, Wine, Workflow, type LucideIcon,
@@ -15,6 +15,7 @@ const ICONES: Record<string, LucideIcon> = {
   "file-signature": FileSignature, hotel: Hotel, "map-pin": MapPin, calendar: Calendar,
   "building-2": Building2, layers: Layers, workflow: Workflow, "circle-check": CircleCheck, heart: Heart,
   star: Star, plane: Plane, shirt: Shirt, clock: Clock, lightbulb: Lightbulb,
+  bot: Bot, monitor: Monitor, "shopping-cart": ShoppingCart, globe: Globe,
 };
 
 export default function Icon({ name, size = 24, className }: { name?: string; size?: number; className?: string }) {

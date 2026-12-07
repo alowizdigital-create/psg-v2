@@ -99,10 +99,21 @@ FORMATION_HERO = {
     "hero_sous_titre": "Des formations qui ouvrent des portes",
     "hero_image": "formation/etudiante.webp",
     "hero_points": "Certificat de formation\nCompétences pratiques\nInsertion professionnelle",
-    "hero_chiffres": "6 | Domaines de formation\n1 semaine | Formation intensive",
+    "hero_chiffres": "10 | Domaines de formation\n1 mois | Formation intensive",
 }
+# Domaines ajoutés (10 au total) : nom, icône, description.
+FORMATION_NOUVEAUX_DOMAINES = [
+    ("Intelligence artificielle", "bot",
+     "Utiliser les outils d'intelligence artificielle pour créer, rédiger et automatiser votre travail."),
+    ("Bureautique", "monitor",
+     "Word, Excel, PowerPoint et outils de collaboration pour être efficace au bureau."),
+    ("E-commerce", "shopping-cart",
+     "Créer et animer une boutique en ligne, vendre sur internet et gérer ses commandes."),
+    ("Site web", "globe",
+     "Concevoir, créer et mettre en ligne un site web professionnel."),
+]
 FORMATION_ATOUTS = S("atouts", elements=[
-    E("6 domaines de formation", icone="graduation-cap"),
+    E("10 domaines de formation", icone="graduation-cap"),
     E("Formateurs professionnels", icone="users"),
     E("Ateliers pratiques", icone="clapperboard"),
     E("Certificat de formation", icone="award"),
@@ -368,6 +379,7 @@ ENTREPRISES = [
                       "Organisation, logistique et animation d'événements, du concept à la réalisation.")),
                   E("Infographie & création visuelle", icone="palette", image="pscreative/creative.webp",
                     texte="Identité visuelle, logos et supports graphiques, avec les créatifs du groupe."),
+                  *[E(nom, icone=icone, texte=texte) for nom, icone, texte in FORMATION_NOUVEAUX_DOMAINES],
               ]),
             S("personnes", "Nos lauréats", "Ils ont suivi une formation Class of Week",
               "Rejoignez les prochaines promotions et développez vos compétences avec nos experts.",
@@ -653,7 +665,7 @@ OFFRES = [
     {
         "entreprise": "formation", "titre": "Session Class of Week",
         "image": "pscreative/creative.webp",
-        "resume": "Une semaine intensive pour apprendre un métier de la création avec nos experts.",
+        "resume": "Un mois de formation intensive pour apprendre un métier avec nos experts.",
         "description": (
             "Class of Week propose des formations spécialisées, dispensées par des professionnels "
             "expérimentés de chaque entreprise du groupe."),
@@ -661,6 +673,7 @@ OFFRES = [
             G("Filière", "unique", True, icone="graduation-cap", options=[
                 O("Audiovisuel"), O("Digital & réseaux sociaux"), O("Musique & production"),
                 O("Média & présentation TV"), O("Événementiel"), O("Infographie & création visuelle"),
+                *[O(nom) for nom, _, _ in FORMATION_NOUVEAUX_DOMAINES],
             ]),
             G("Format", "unique", True, options=[O("En présentiel"), O("En ligne")]),
         ],

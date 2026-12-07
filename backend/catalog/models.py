@@ -52,6 +52,10 @@ ICONES = [
     ("shirt", "Tenue"),
     ("clock", "Durée"),
     ("lightbulb", "Éclairage / idée"),
+    ("bot", "Intelligence artificielle"),
+    ("monitor", "Ordinateur / bureautique"),
+    ("shopping-cart", "Panier / e-commerce"),
+    ("globe", "Site web / internet"),
 ]
 
 
