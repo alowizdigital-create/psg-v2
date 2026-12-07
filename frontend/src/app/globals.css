@@ -1254,7 +1254,11 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: 0; }
 .page-hero-video::before { background: radial-gradient(ellipse at 15% 30%, rgba(142, 26, 23, 0.55), transparent 55%), linear-gradient(180deg, rgba(18, 6, 7, 0.25) 0%, rgba(18, 6, 7, 0.15) 40%, rgba(18, 6, 7, 0.9) 100%); }
 
 /* --- Ouverture en vidéo plein écran, sans texte (AFRIJEUNE TV) ---------------------- */
-.hero-video { position: relative; height: 100svh; min-height: 420px; background: #000; overflow: hidden; }
+.hero-video {
+  position: relative; background: #000; overflow: hidden;
+  /* Vidéo entière (16:9) sous le menu, sans tête coupée : au plus la hauteur de l'écran restante. */
+  margin-top: 96px; aspect-ratio: 16 / 9; max-height: calc(100svh - 96px); width: 100%;
+}
 .hero-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .hero-video-son {
   position: absolute; left: clamp(16px, 3vw, 40px); bottom: clamp(20px, 4vw, 40px); z-index: 2;
@@ -1266,8 +1270,9 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: 0; }
 .hero-video-bas { position: absolute; left: 50%; translate: -50% 0; bottom: 20px; z-index: 2; color: #fff; animation: rebond 2s ease-in-out infinite; filter: drop-shadow(0 2px 6px rgba(0,0,0,.6)); }
 /* Sur téléphone : la vidéo entière (16:9) sous l'en-tête, sans recadrage. */
 @media (max-width: 760px) {
-  .hero-video { height: auto; min-height: 0; aspect-ratio: 16 / 9; margin-top: 76px; }
+  .hero-video { margin-top: 76px; max-height: none; }
   .hero-video-son span { display: none; }
   .hero-video-son { padding: 10px; bottom: 12px; left: 12px; }
   .hero-video-bas { display: none; }
 }
+@media (max-width: 900px) and (min-width: 761px) { .hero-video { margin-top: 76px; max-height: calc(100svh - 76px); } }
