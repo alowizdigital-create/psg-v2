@@ -1365,3 +1365,12 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: 0; }
 .theme-digital .cta { background: linear-gradient(120deg, #050c1f 0%, #0a2a66 45%, #0d63d6 80%, #7360f2 100%); }
 .theme-digital .cta p { color: #cfe6f7; }
 @media (max-width: 760px) { .theme-digital .phrase-haut-gauche { padding-top: 120px; } }
+/* Panneaux au repos : voile bleu (au lieu du gris) ; le panneau ouvert garde ses vraies couleurs */
+.theme-digital .panneau:not(.ouvert)::after {
+  opacity: 1; mix-blend-mode: multiply;
+  background: linear-gradient(180deg, #1fa8f0 0%, #0d63d6 55%, #062a66 100%);
+}
+.theme-digital .panneau.replie::after { background: linear-gradient(180deg, #0d63d6 0%, #062a66 60%, #050c1f 100%); }
+.theme-digital .panneau:not(.ouvert) img { filter: grayscale(1) brightness(0.95) contrast(1.05); }
+.theme-digital .panneau + .panneau { border-left-color: rgba(34, 184, 245, 0.25); }
+.theme-digital .section-losanges, .theme-digital .panneaux { background: #050c1f; }
