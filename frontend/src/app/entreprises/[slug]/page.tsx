@@ -22,7 +22,7 @@ export default async function PageEntreprise({ params }: Props) {
   const e = await api.entreprise((await params).slug);
   if (!e) notFound();
   return (
-    <>
+    <div className={e.theme_couleurs === "digital" ? "theme-digital" : undefined}>
       {e.hero_style === "video" && e.hero_video ? (
         <HeroVideo src={e.hero_video} affiche={e.hero_video_affiche} titre={e.nom} />
       ) : e.hero_style === "formation" ? (
@@ -59,6 +59,6 @@ export default async function PageEntreprise({ params }: Props) {
         </section>
       )}
       <CtaBanniere titre={e.cta_titre} texte={e.cta_texte} />
-    </>
+    </div>
   );
 }

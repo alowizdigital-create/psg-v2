@@ -227,7 +227,7 @@ class EntrepriseAdmin(RevalidationMixin, ParEntrepriseMixin, nested_admin.Nested
     readonly_fields = ["apercu"]
     inlines = [SlideInline, SectionInline]
     fieldsets = [
-        ("Présentation", {"fields": ["nom", ("sur_titre", "icone"), "accroche", "resume",
+        ("Présentation", {"fields": ["nom", ("sur_titre", "icone"), "theme_couleurs", "accroche", "resume",
                                      ("banniere", "apercu"), "logo"]}),
         ("Diaporama d'ouverture (les images se gèrent plus bas)", {"fields": [
             ("hero_video", "hero_alignement"), "hero_style", ("hero_titre", "hero_sous_titre"), "hero_image",

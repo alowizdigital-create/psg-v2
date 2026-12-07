@@ -1304,3 +1304,64 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: 0; }
   .phrase-haut-gauche .page-hero-phrase-texte { max-width: none; font-size: clamp(1.8rem, 2.9vw, 2.7rem); }
   .phrase-haut-gauche .page-hero-phrase-texte > span { white-space: nowrap; }
 }
+
+/* ==========================================================================
+   Couleurs « digital » (PS Digital) : bleu néon de la vidéo + couleurs des logos
+   des réseaux sociaux. Le menu et le pied de page gardent les couleurs du groupe.
+   ========================================================================== */
+.theme-digital {
+  --primary: #0d63d6; --primary-dark: #062a66; --primary-light: #1fa8f0;
+  --accent: #22b8f5; --accent-dark: #0f8fd0; --accent-soft: #9fe1ff;
+  --night: #050c1f; --night-2: #0a1838; --bg-alt: #eef6fd; --border: #d6e6f5;
+  --rs-rouge: #e60023; --rs-violet: #7360f2; --rs-rose: #e1306c; --rs-vert: #25d366; --rs-jaune: #fffc00;
+  --neon: linear-gradient(90deg, #22b8f5 0%, #7360f2 50%, #e1306c 100%);
+}
+.theme-digital .btn-primary { color: #fff; box-shadow: 0 10px 30px -8px rgba(34, 184, 245, 0.7); }
+.theme-digital .eyebrow { color: var(--primary); }
+.theme-digital .eyebrow::before { background: var(--neon); }
+.theme-digital .gradient-text { background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Ouverture vidéo : phrase plus bas, deuxième ligne en dégradé néon */
+.theme-digital .page-hero-phrase::before {
+  background: linear-gradient(110deg, rgba(5, 12, 31, 0.78) 0%, rgba(5, 12, 31, 0.4) 45%, rgba(5, 12, 31, 0.1) 75%),
+              linear-gradient(180deg, transparent 60%, rgba(5, 12, 31, 0.7));
+}
+.theme-digital .phrase-haut-gauche { align-items: center; padding-top: 160px; }
+.theme-digital .page-hero-phrase-texte .ligne2 {
+  background: var(--neon); -webkit-background-clip: text; background-clip: text; color: transparent;
+  text-shadow: none; filter: drop-shadow(0 4px 18px rgba(34, 184, 245, 0.45));
+}
+.theme-digital .page-hero-phrase-texte::after { background: var(--neon); width: 96px; }
+
+/* Panneaux : barre, prix, numéros */
+.theme-digital .panneau::before { background: var(--neon); }
+.theme-digital .panneau-etiquette { background: rgba(34, 184, 245, 0.18); }
+/* Bloc qui s'ouvre : mots animés aux couleurs des réseaux */
+.theme-digital .cinetique-piste span { background: linear-gradient(100deg, #22b8f5 0%, #7360f2 45%, #e1306c 75%, #e60023 100%); -webkit-background-clip: text; background-clip: text; }
+.theme-digital .cinetique-piste span:nth-child(3n) { text-shadow: 1px 0 0 rgba(34,184,245,.85), -1px 0 0 rgba(34,184,245,.85), 0 1px 0 rgba(34,184,245,.85), 0 -1px 0 rgba(34,184,245,.85); }
+.theme-digital .ouverture-moitie.haut span { background: linear-gradient(90deg, var(--ink), #0d63d6 60%, #7360f2); -webkit-background-clip: text; background-clip: text; }
+.theme-digital .ouverture-moitie.bas span { background: linear-gradient(90deg, #7360f2, #0d63d6 40%, var(--ink)); -webkit-background-clip: text; background-clip: text; }
+/* Mots défilants : une couleur de réseau par étoile */
+.theme-digital .defilant-mot { color: var(--accent); }
+.theme-digital .defilant-bloc > span:nth-child(4n+1) .defilant-etoile { color: var(--rs-rose); }
+.theme-digital .defilant-bloc > span:nth-child(4n+2) .defilant-etoile { color: var(--rs-violet); }
+.theme-digital .defilant-bloc > span:nth-child(4n+3) .defilant-etoile { color: var(--rs-vert); }
+.theme-digital .defilant-bloc > span:nth-child(4n) .defilant-etoile { color: var(--rs-rouge); }
+/* Grille des réseaux : formes floues bleu / violet / rose */
+.theme-digital .losanges-forme.f1 { background: #0a3d7a; }
+.theme-digital .losanges-forme.f2 { background: #3b2a7a; }
+.theme-digital .losanges-forme.f3 { background: #7a1a3e; }
+.theme-digital .losanges-forme.f4 { background: #0d4f6b; }
+/* Liste interactive : ligne active bleue, numéro du panneau en néon */
+.theme-digital .survol-liste li::before { background: linear-gradient(90deg, #0d63d6, #1fa8f0); }
+.theme-digital .survol-panneau { background: linear-gradient(160deg, #0a1838, #050c1f); box-shadow: 0 20px 50px -20px rgba(34, 184, 245, 0.5); }
+.theme-digital .survol-panneau-num { text-shadow: 1px 0 0 rgba(34,184,245,.55), -1px 0 0 rgba(34,184,245,.55), 0 1px 0 rgba(34,184,245,.55), 0 -1px 0 rgba(34,184,245,.55); }
+/* Texte géant : étoiles colorées */
+.theme-digital .texte-geant { background: #050c1f; }
+.theme-digital .texte-geant-rangee.evide > span { color: #050c1f; }
+.theme-digital .texte-geant-rangee.plein .geant-etoile { color: var(--accent); }
+.theme-digital .texte-geant-rangee.evide .geant-etoile { color: var(--rs-rose); }
+/* Bandeau « Nous contacter » */
+.theme-digital .cta { background: linear-gradient(120deg, #050c1f 0%, #0a2a66 45%, #0d63d6 80%, #7360f2 100%); }
+.theme-digital .cta p { color: #cfe6f7; }
+@media (max-width: 760px) { .theme-digital .phrase-haut-gauche { padding-top: 120px; } }

@@ -101,6 +101,7 @@ export type EntrepriseDetail = EntrepriseResume & {
   hero_video: string | null;
   hero_video_affiche: string | null;
   hero_alignement: "centre" | "haut-gauche";
+  theme_couleurs: "groupe" | "digital";
   hero_points: string[];
   hero_chiffres: { valeur: string; libelle: string }[];
   hero_titre: string;

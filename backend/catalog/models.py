@@ -126,6 +126,11 @@ class Entreprise(ImagesOptimiseesMixin, Ordonnable):
         validators=[FileExtensionValidator(["mp4", "mov", "m4v", "webm"]), taille_video],
         help_text="Remplace l'image du bandeau d'ouverture : lue en boucle et en sourdine. "
                   "MP4 conseillé, 50 Mo maximum (compressée automatiquement pour le web).")
+    theme_couleurs = models.CharField(
+        "couleurs de la page", max_length=12, default="groupe",
+        choices=[("groupe", "Couleurs du groupe (bordeaux et or)"),
+                 ("digital", "Bleu néon et couleurs des réseaux sociaux")],
+        help_text="Le menu et le pied de page gardent toujours les couleurs du groupe.")
     hero_alignement = models.CharField(
         "position de la phrase sur la vidéo", max_length=12, default="centre",
         choices=[("centre", "Au centre"), ("haut-gauche", "En haut à gauche (centrée sur téléphone)")])
