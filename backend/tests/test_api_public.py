@@ -118,3 +118,32 @@ def test_seed_page_formation_modele_ecole(settings, tmp_path):
     assert page["hero_chiffres"][0] == {"valeur": "6", "libelle": "Domaines de formation"}
     assert len(page["hero_points"]) == 3
     assert [s["type"] for s in page["sections"]] == ["atouts", "presentation", "survol", "personnes"]
+
+
+@pytest.mark.django_db
+def test_video_ouverture_compressee_et_affiche(settings, tmp_path):
+    import shutil
+    import subprocess
+    from django.core.files.uploadedfile import SimpleUploadedFile
+    from catalog.models import Entreprise
+    if not shutil.which("ffmpeg"):
+        pytest.skip("ffmpeg absent")
+    settings.MEDIA_ROOT = tmp_path
+    source = tmp_path / "brute.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "testsrc=size=1920x1080:rate=30:duration=2",
+                    "-c:v", "libx264", "-pix_fmt", "yuv420p", str(source)], check=True)
+    e = Entreprise.objects.create(nom="Studio", slug="studio-video")
+    e.hero_video = SimpleUploadedFile("Ma vidéo.mp4", source.read_bytes(), content_type="video/mp4")
+    e.save()
+    e.refresh_from_db()
+    assert e.hero_video.name.endswith("-web.mp4") and e.hero_video_affiche.name.endswith(".jpg")
+    hauteur = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v", "-show_entries", "stream=height",
+                              "-of", "csv=p=0", e.hero_video.path], capture_output=True, text=True).stdout.strip()
+    assert hauteur == "720"
+    page = APIClient().get("/api/entreprises/studio-video/").json()
+    assert page["hero_video"].endswith("-web.mp4") and page["hero_video_affiche"].endswith(".jpg")
+    # Retirer la vidéo retire aussi l'image d'attente.
+    e.hero_video = ""
+    e.save()
+    e.refresh_from_db()
+    assert not e.hero_video_affiche

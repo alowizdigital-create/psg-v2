@@ -2,15 +2,18 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import Icon from "./Icon";
+import VideoFond from "./VideoFond";
 import { Parallax, Reveal, SplitTitle } from "./Motion";
 
-export default function PageHero({ surTitre, titre, texte, image, icone, fil, children }: {
-  surTitre?: string; titre: string; texte?: string; image?: string | null; icone?: string;
+export default function PageHero({ surTitre, titre, texte, image, video, affiche, icone, fil, children }: {
+  surTitre?: string; titre: string; texte?: string; image?: string | null; video?: string | null;
+  affiche?: string | null; icone?: string;
   fil?: { href: string; label: string }[]; children?: ReactNode;
 }) {
   return (
-    <section className="page-hero grain">
-      {image && <Parallax src={image} className="bg" />}
+    <section className={`page-hero grain ${video ? "page-hero-video" : ""}`}>
+      {video ? <VideoFond src={video} affiche={affiche} className="bg-video" />
+        : image && <Parallax src={image} className="bg" />}
       <div className="orb" style={{ width: 380, height: 380, background: "rgba(245,184,0,.16)", right: "-6%", top: "-10%" }} />
       <div className="container">
         {fil && (

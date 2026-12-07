@@ -98,6 +98,8 @@ export type EntrepriseDetail = EntrepriseResume & {
   logo: string | null;
   hero_style: "photos" | "musique" | "formation";
   hero_image: string | null;
+  hero_video: string | null;
+  hero_video_affiche: string | null;
   hero_points: string[];
   hero_chiffres: { valeur: string; libelle: string }[];
   hero_titre: string;

@@ -5,6 +5,7 @@ from django.utils import timezone
 from django.utils.text import slugify
 
 from .images import ImagesOptimiseesMixin
+from .videos import a_optimiser, optimiser_video
 
 # Icônes disponibles dans l'admin. La clé est le nom de l'icône Lucide
 # utilisée par le site (voir frontend/src/components/Icon.tsx).
@@ -72,6 +73,20 @@ def slug_unique(instance, valeur, champ="slug"):
     return slug
 
 
+AUDIO_MAX_MO = 20
+VIDEO_MAX_MO = 50
+
+
+def taille_video(fichier):
+    if fichier and fichier.size > VIDEO_MAX_MO * 1024 * 1024:
+        raise ValidationError(f"Vidéo trop lourde : {VIDEO_MAX_MO} Mo au maximum.")
+
+
+def taille_audio(fichier):
+    if fichier and fichier.size > AUDIO_MAX_MO * 1024 * 1024:
+        raise ValidationError(f"Fichier trop lourd : {AUDIO_MAX_MO} Mo au maximum.")
+
+
 class Entreprise(ImagesOptimiseesMixin, Ordonnable):
     IMAGES_A_OPTIMISER = {"banniere": 1920, "logo": 600, "hero_image": 1400}
 
@@ -100,6 +115,13 @@ class Entreprise(ImagesOptimiseesMixin, Ordonnable):
                                   help_text="Style « musique » : ex. PS ZIK (vide = nom de l'entreprise).")
     hero_sous_titre = models.CharField("sous-titre du diaporama", max_length=120, blank=True,
                                        help_text="Style « musique » : ex. Production musicale.")
+    hero_video = models.FileField(
+        "vidéo d'ouverture (facultative)", upload_to="entreprises/videos/", blank=True,
+        validators=[FileExtensionValidator(["mp4", "mov", "m4v", "webm"]), taille_video],
+        help_text="Remplace l'image du bandeau d'ouverture : lue en boucle et en sourdine. "
+                  "MP4 conseillé, 50 Mo maximum (compressée automatiquement pour le web).")
+    hero_video_affiche = models.ImageField("image d'attente de la vidéo", upload_to="entreprises/videos/",
+                                           blank=True, help_text="Créée automatiquement à l'envoi de la vidéo.")
     hero_image = models.ImageField(
         "photo détourée de l'ouverture", upload_to="entreprises/hero/", blank=True,
         help_text="Style « formation » : portrait sur fond transparent (PNG), affiché à droite.")
@@ -127,13 +149,22 @@ class Entreprise(ImagesOptimiseesMixin, Ordonnable):
         verbose_name = "entreprise"
         verbose_name_plural = "entreprises"
 
-    def __str__(self):
-        return self.nom
-
     def save(self, *args, **kwargs):
         if not self.slug:
             self.slug = slug_unique(self, self.nom)
+        # Nouvelle vidéo envoyée : compression pour le web + image d'attente.
+        if a_optimiser(self.hero_video):
+            video, affiche = optimiser_video(self.hero_video)
+            if video:
+                self.hero_video.save(video.name, video, save=False)
+                if affiche:
+                    self.hero_video_affiche.save(affiche.name, affiche, save=False)
+        elif not self.hero_video and self.hero_video_affiche:
+            self.hero_video_affiche = ""
         super().save(*args, **kwargs)
+
+    def __str__(self):
+        return self.nom
 
 
 class Section(Ordonnable):
@@ -213,14 +244,6 @@ class Section(Ordonnable):
             raise ValidationError({"entreprise": "Choisissez l'entreprise de cette section."})
         if self.page != self.PAGE_ENTREPRISE:
             self.entreprise = None
-
-
-AUDIO_MAX_MO = 20
-
-
-def taille_audio(fichier):
-    if fichier and fichier.size > AUDIO_MAX_MO * 1024 * 1024:
-        raise ValidationError(f"Fichier trop lourd : {AUDIO_MAX_MO} Mo au maximum.")
 
 
 class ElementSection(ImagesOptimiseesMixin, Ordonnable):

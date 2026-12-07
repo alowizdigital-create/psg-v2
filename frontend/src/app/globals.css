@@ -1246,3 +1246,9 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: 0; }
 /* Carte en ouverture de la page Contact (sous l'en-tête fixe) */
 .carte-section.carte-ouverture { height: clamp(460px, 72vh, 680px); }
 .carte-ouverture .carte-bulle { top: auto; bottom: clamp(20px, 4vw, 48px); }
+
+/* Bandeau d'ouverture avec vidéo de fond */
+.page-hero-video { min-height: clamp(480px, 78vh, 760px); display: flex; align-items: flex-end; }
+.page-hero-video > .container { width: 100%; }
+.page-hero .bg-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: -3; opacity: 0.75; }
+.page-hero-video::before { background: radial-gradient(ellipse at 15% 30%, rgba(142, 26, 23, 0.55), transparent 55%), linear-gradient(180deg, rgba(18, 6, 7, 0.25) 0%, rgba(18, 6, 7, 0.15) 40%, rgba(18, 6, 7, 0.9) 100%); }

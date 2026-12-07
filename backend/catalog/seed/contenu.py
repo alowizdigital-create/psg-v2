@@ -226,6 +226,7 @@ PAGES = {
 ENTREPRISES = [
     {
         "slug": "pscreative",
+        "hero_video": "videos/pscreative-web.mp4", "hero_video_affiche": "videos/pscreative.jpg",
         "nom": "PS Studio Créative",
         "sur_titre": "Nos entreprises — PS Studio Créative",
         "accroche": "Découvrez notre studio créatif.",

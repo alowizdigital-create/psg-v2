@@ -139,12 +139,14 @@ class EntrepriseDetailSerializer(EntrepriseResumeSerializer):
     slides = serializers.SerializerMethodField()
     logo = ImageField()
     hero_image = ImageField()
+    hero_video = ImageField()
+    hero_video_affiche = ImageField()
     hero_points = serializers.SerializerMethodField()
     hero_chiffres = serializers.SerializerMethodField()
 
     class Meta(EntrepriseResumeSerializer.Meta):
         fields = EntrepriseResumeSerializer.Meta.fields + [
-            "logo", "hero_style", "hero_titre", "hero_sous_titre", "hero_image", "hero_points", "hero_chiffres", "sur_titre", "cta_titre", "cta_texte", "slides", "sections", "offres",
+            "logo", "hero_style", "hero_titre", "hero_sous_titre", "hero_image", "hero_video", "hero_video_affiche", "hero_points", "hero_chiffres", "sur_titre", "cta_titre", "cta_texte", "slides", "sections", "offres",
         ]
 
     def get_hero_points(self, obj):
