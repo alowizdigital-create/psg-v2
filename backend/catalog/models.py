@@ -117,7 +117,8 @@ class Entreprise(ImagesOptimiseesMixin, Ordonnable):
                  ("video", "Vidéo plein écran, sans texte (lecture automatique, bouton du son)")],
     )
     hero_titre = models.CharField("grand titre du diaporama", max_length=60, blank=True,
-                                  help_text="Style « musique » : ex. PS ZIK (vide = nom de l'entreprise).")
+                                  help_text="Style « musique » : ex. PS ZIK (vide = nom de l'entreprise). Avec une vidéo d'ouverture : "
+                                            "courte phrase affichée seule, au centre de la vidéo.")
     hero_sous_titre = models.CharField("sous-titre du diaporama", max_length=120, blank=True,
                                        help_text="Style « musique » : ex. Production musicale.")
     hero_video = models.FileField(
