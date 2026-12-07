@@ -289,6 +289,9 @@ ENTREPRISES = [
     },
     {
         "slug": "psdigital",
+        "hero_video": "videos/psdigital-web.mp4", "hero_video_affiche": "videos/psdigital.jpg",
+        "hero_titre": "Prenez de l'avance sur la concurrence avec", "hero_sous_titre": "nos solutions DIGITALES",
+        "hero_alignement": "haut-gauche",
         "nom": "PS Digital",
         "sur_titre": "Nos entreprises — PS Digital",
         "accroche": "Explorez nos services de marketing digital.",

@@ -126,6 +126,9 @@ class Entreprise(ImagesOptimiseesMixin, Ordonnable):
         validators=[FileExtensionValidator(["mp4", "mov", "m4v", "webm"]), taille_video],
         help_text="Remplace l'image du bandeau d'ouverture : lue en boucle et en sourdine. "
                   "MP4 conseillé, 50 Mo maximum (compressée automatiquement pour le web).")
+    hero_alignement = models.CharField(
+        "position de la phrase sur la vidéo", max_length=12, default="centre",
+        choices=[("centre", "Au centre"), ("haut-gauche", "En haut à gauche (centrée sur téléphone)")])
     hero_video_affiche = models.ImageField("image d'attente de la vidéo", upload_to="entreprises/videos/",
                                            blank=True, help_text="Créée automatiquement à l'envoi de la vidéo.")
     hero_image = models.ImageField(

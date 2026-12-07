@@ -1287,3 +1287,20 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: 0; }
   font-size: clamp(1.6rem, 3.6vw, 2.9rem); line-height: 1.2; letter-spacing: 0.01em; text-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
 }
 .page-hero-phrase .page-hero-phrase-texte::after { content: ""; display: block; width: 64px; height: 3px; margin: 20px auto 0; border-radius: 3px; background: var(--accent); }
+.page-hero-phrase-texte > span { display: block; }
+.page-hero-phrase-texte .ligne2 { color: var(--accent); }
+/* Phrase en haut à gauche sur ordinateur, centrée sur téléphone */
+.phrase-haut-gauche { align-items: flex-start; text-align: left; padding-top: clamp(150px, 16vw, 190px); }
+.phrase-haut-gauche::before { background: linear-gradient(110deg, rgba(18, 6, 7, 0.7) 0%, rgba(18, 6, 7, 0.35) 45%, rgba(18, 6, 7, 0.1) 75%), linear-gradient(180deg, transparent 70%, rgba(18, 6, 7, 0.6)); }
+.phrase-haut-gauche .page-hero-phrase-texte { margin: 0; max-width: 760px; }
+.phrase-haut-gauche .page-hero-phrase-texte::after { margin: 20px 0 0; }
+@media (max-width: 760px) {
+  .phrase-haut-gauche { align-items: center; text-align: center; padding-top: 96px; }
+  .phrase-haut-gauche::before { background: radial-gradient(ellipse at center, rgba(18, 6, 7, 0.55), rgba(18, 6, 7, 0.3) 70%); }
+  .phrase-haut-gauche .page-hero-phrase-texte { margin: 0 auto; }
+  .phrase-haut-gauche .page-hero-phrase-texte::after { margin: 20px auto 0; }
+}
+@media (min-width: 1024px) {
+  .phrase-haut-gauche .page-hero-phrase-texte { max-width: none; font-size: clamp(1.8rem, 2.9vw, 2.7rem); }
+  .phrase-haut-gauche .page-hero-phrase-texte > span { white-space: nowrap; }
+}

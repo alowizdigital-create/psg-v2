@@ -230,7 +230,7 @@ class EntrepriseAdmin(RevalidationMixin, ParEntrepriseMixin, nested_admin.Nested
         ("Présentation", {"fields": ["nom", ("sur_titre", "icone"), "accroche", "resume",
                                      ("banniere", "apercu"), "logo"]}),
         ("Diaporama d'ouverture (les images se gèrent plus bas)", {"fields": [
-            "hero_video", "hero_style", ("hero_titre", "hero_sous_titre"), "hero_image",
+            ("hero_video", "hero_alignement"), "hero_style", ("hero_titre", "hero_sous_titre"), "hero_image",
             ("hero_points", "hero_chiffres")]}),
         ("Bandeau « Nous contacter » en bas de page", {"fields": ["cta_titre", "cta_texte"]}),
         ("Notifications des demandes", {"fields": ["telephone_equipe", "email_equipe"]}),

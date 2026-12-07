@@ -146,7 +146,7 @@ class EntrepriseDetailSerializer(EntrepriseResumeSerializer):
 
     class Meta(EntrepriseResumeSerializer.Meta):
         fields = EntrepriseResumeSerializer.Meta.fields + [
-            "logo", "hero_style", "hero_titre", "hero_sous_titre", "hero_image", "hero_video", "hero_video_affiche", "hero_points", "hero_chiffres", "sur_titre", "cta_titre", "cta_texte", "slides", "sections", "offres",
+            "logo", "hero_style", "hero_titre", "hero_sous_titre", "hero_image", "hero_video", "hero_video_affiche", "hero_alignement", "hero_points", "hero_chiffres", "sur_titre", "cta_titre", "cta_texte", "slides", "sections", "offres",
         ]
 
     def get_hero_points(self, obj):

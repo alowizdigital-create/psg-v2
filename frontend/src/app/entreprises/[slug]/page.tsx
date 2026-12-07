@@ -36,7 +36,7 @@ export default async function PageEntreprise({ params }: Props) {
                         cta={{ href: e.offres[0] ? `/catalogue/${e.offres[0].slug}` : "/contact", label: "S'inscrire" }} />
       ) : (
         <PageHero surTitre={e.sur_titre} titre={e.nom} texte={e.accroche} image={e.banniere} icone={e.icone}
-                  video={e.hero_video} affiche={e.hero_video_affiche} phrase={e.hero_titre}
+                  video={e.hero_video} affiche={e.hero_video_affiche} phrase={e.hero_titre} phrase2={e.hero_sous_titre} alignement={e.hero_alignement}
                   fil={[{ href: "/#entreprises", label: "Nos entreprises" }]} />
       )}
       <div id="contenu" />

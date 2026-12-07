@@ -5,19 +5,24 @@ import Icon from "./Icon";
 import VideoFond from "./VideoFond";
 import { Parallax, Reveal, SplitTitle } from "./Motion";
 
-export default function PageHero({ surTitre, titre, texte, image, video, affiche, phrase, icone, fil, children }: {
+export default function PageHero({ surTitre, titre, texte, image, video, affiche, phrase, phrase2, alignement, icone, fil, children }: {
   surTitre?: string; titre: string; texte?: string; image?: string | null; video?: string | null;
-  affiche?: string | null; phrase?: string; icone?: string;
+  affiche?: string | null; phrase?: string; phrase2?: string; alignement?: string; icone?: string;
   fil?: { href: string; label: string }[]; children?: ReactNode;
 }) {
   // Vidéo + phrase : seulement une courte phrase bien centrée sur la vidéo.
   if (video && phrase) {
     return (
-      <section className="page-hero page-hero-video page-hero-phrase grain">
+      <section className={`page-hero page-hero-video page-hero-phrase grain ${alignement === "haut-gauche" ? "phrase-haut-gauche" : ""}`}>
         <VideoFond src={video} affiche={affiche} className="bg-video" />
         <h1 className="sr-only">{titre}</h1>
         <div className="container">
-          <Reveal y={24}><p className="page-hero-phrase-texte">{phrase}</p></Reveal>
+          <Reveal y={24}>
+            <p className="page-hero-phrase-texte">
+              <span>{phrase}</span>
+              {phrase2 && <span className="ligne2">{phrase2}</span>}
+            </p>
+          </Reveal>
         </div>
       </section>
     );
