@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import Icon from "./Icon";
+import PhraseAnimee from "./PhraseAnimee";
 import VideoFond from "./VideoFond";
 import { Parallax, Reveal, SplitTitle } from "./Motion";
 
@@ -17,12 +18,16 @@ export default function PageHero({ surTitre, titre, texte, image, video, affiche
         <VideoFond src={video} affiche={affiche} className="bg-video" />
         <h1 className="sr-only">{titre}</h1>
         <div className="container">
+          {alignement === "haut-gauche" ? (
+            <PhraseAnimee texte={[phrase, phrase2].filter(Boolean).join(" ")} />
+          ) : (
           <Reveal y={24}>
             <p className="page-hero-phrase-texte">
               <span>{phrase}</span>
               {phrase2 && <span className="ligne2">{phrase2}</span>}
             </p>
           </Reveal>
+          )}
         </div>
       </section>
     );

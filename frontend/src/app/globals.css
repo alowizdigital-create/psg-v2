@@ -1374,3 +1374,22 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: 0; }
 .theme-digital .panneau:not(.ouvert) img { filter: grayscale(1) brightness(0.95) contrast(1.05); }
 .theme-digital .panneau + .panneau { border-left-color: rgba(34, 184, 245, 0.25); }
 .theme-digital .section-losanges, .theme-digital .panneaux { background: #050c1f; }
+
+/* Phrase d'ouverture animée (PS Digital) : majuscules grasses, dernier mot en orange */
+.page-hero .phrase-animee {
+  margin: 0; max-width: 15.2em; text-wrap: balance; color: #ececec; text-transform: uppercase;
+  font-family: var(--font-display); font-weight: 800; line-height: 1.32; letter-spacing: 0.01em;
+  font-size: clamp(1.7rem, 3.6vw, 3.3rem); text-shadow: 0 4px 22px rgba(0, 0, 0, 0.55);
+}
+.pa-mot { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: 0.04em; }
+.pa-mot > span { display: inline-block; }
+.pa-accent {
+  color: #f7941d;
+  animation: pa-brille 3.2s ease-in-out 1.6s infinite;
+}
+@keyframes pa-brille {
+  0%, 100% { text-shadow: 0 4px 22px rgba(0, 0, 0, 0.55); }
+  50% { text-shadow: 0 0 18px rgba(247, 148, 29, 0.75), 0 0 42px rgba(247, 148, 29, 0.35); }
+}
+@media (max-width: 760px) { .page-hero .phrase-animee { margin: 0 auto; } }
+@media (prefers-reduced-motion: reduce) { .pa-accent { animation: none; } }
