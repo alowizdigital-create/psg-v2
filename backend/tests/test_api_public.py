@@ -147,3 +147,19 @@ def test_video_ouverture_compressee_et_affiche(settings, tmp_path):
     e.save()
     e.refresh_from_db()
     assert not e.hero_video_affiche
+
+
+@pytest.mark.django_db
+def test_audio_refuse_hors_du_lecteur():
+    from django.core.files.uploadedfile import SimpleUploadedFile
+    from django.forms.models import inlineformset_factory
+    from catalog.admin import ElementFormSet
+    from catalog.models import ElementSection, Entreprise, Section
+    e = Entreprise.objects.create(nom="PS ZIK", slug="zik")
+    s = Section.objects.create(page="entreprise", entreprise=e, type="personnes", titre="Icônes")
+    FS = inlineformset_factory(Section, ElementSection, formset=ElementFormSet, fields=["titre", "audio", "lien"], extra=0)
+    data = {"elements-TOTAL_FORMS": "1", "elements-INITIAL_FORMS": "0", "elements-0-titre": "Chanson"}
+    fichiers = {"elements-0-audio": SimpleUploadedFile("s.mp3", b"abc", content_type="audio/mpeg")}
+    fs = FS(data, fichiers, instance=s, prefix="elements")
+    assert not fs.is_valid()
+    assert "Lecteur de chansons" in str(fs.errors)

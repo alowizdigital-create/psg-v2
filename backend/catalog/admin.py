@@ -168,6 +168,12 @@ class ElementFormSet(nested_admin.formsets.NestedInlineFormSet):
         super().clean()
         # self.instance porte déjà le type choisi dans le formulaire de la section.
         if getattr(self.instance, "type", "") != "musique":
+            # Le fichier audio ne sert que dans un bloc « Lecteur de chansons ».
+            for f in self.forms:
+                if f.cleaned_data and not f.cleaned_data.get("DELETE", False) and f.cleaned_data.get("audio") \
+                        and "audio" in f.changed_data:
+                    f.add_error("audio", "Le fichier audio ne sert que dans le bloc « Lecteur de chansons » "
+                                         "(« Écoutez nos artistes » sur la page PS ZIK) : ajoutez la chanson dans ce bloc.")
             return
         restants = [f for f in self.forms
                     if f.cleaned_data and not f.cleaned_data.get("DELETE", False)]
