@@ -1243,3 +1243,6 @@ h1, h2, h3, h4 { font-weight: 700; letter-spacing: 0; }
   .atouts-ligne { grid-template-columns: 1fr; }
 }
 .survol-panneau-btn { margin-top: 10px; }
+/* Carte en ouverture de la page Contact (sous l'en-tête fixe) */
+.carte-section.carte-ouverture { height: clamp(460px, 72vh, 680px); }
+.carte-ouverture .carte-bulle { top: auto; bottom: clamp(20px, 4vw, 48px); }

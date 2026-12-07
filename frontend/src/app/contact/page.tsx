@@ -4,7 +4,6 @@ import type { Metadata } from "next";
 import ContactForm from "@/components/ContactForm";
 import { Socials } from "@/components/Footer";
 import { Reveal } from "@/components/Motion";
-import PageHero from "@/components/PageHero";
 import Sections from "@/components/Sections";
 import { api } from "@/lib/api";
 import { telLien } from "@/lib/format";
@@ -22,8 +21,20 @@ export default async function Contact() {
   const entete = sections.find((s) => s.type === "entete");
   return (
     <>
-      <PageHero surTitre={entete?.sur_titre || "Contact"} titre={entete?.titre || "Parlons de votre projet"}
-                texte={entete?.texte.join(" ")} image={site.slides[2]?.image ?? site.slides[0]?.image} />
+      <section className="carte-section carte-ouverture">
+        <h1 className="sr-only">{entete?.titre || "Parlons de votre projet"}</h1>
+        <iframe className="carte-iframe" src={CARTE} title="Carte : Yaoundé, Mvan - Tropicana"
+                referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+        <div className="carte-bulle">
+          <span className="icon-badge"><MapPin /></span>
+          <div>
+            <strong>Yaoundé, Mvan - Tropicana</strong>
+            <a href={ITINERAIRE} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+              Suivre l&apos;itinéraire <Navigation size={18} />
+            </a>
+          </div>
+        </div>
+      </section>
       <section className="section">
         <div className="container grid grid-2" style={{ alignItems: "start" }}>
           <Reveal>
@@ -57,19 +68,6 @@ export default async function Contact() {
               <ContactForm entreprises={site.entreprises} />
             </div>
           </Reveal>
-        </div>
-      </section>
-      <section className="carte-section">
-        <iframe className="carte-iframe" src={CARTE} title="Carte : Yaoundé, Mvan - Tropicana" loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
-        <div className="carte-bulle">
-          <span className="icon-badge"><MapPin /></span>
-          <div>
-            <strong>Yaoundé, Mvan - Tropicana</strong>
-            <a href={ITINERAIRE} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
-              Suivre l&apos;itinéraire <Navigation size={18} />
-            </a>
-          </div>
         </div>
       </section>
       <Sections sections={sections} ctx={{ entreprises: site.entreprises }} />
